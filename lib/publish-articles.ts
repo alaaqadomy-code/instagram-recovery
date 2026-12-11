@@ -5,6 +5,7 @@ import { mergeAdditions } from "./articles/merge-additions-2026-10-19";
 import { rewriteAdditions } from "./articles/rewrite-additions";
 import { rewriteSlugs } from "./rewrite-slugs";
 import { improvements } from "./articles/improve-2026-11-23";
+import { improvements20261211 } from "./articles/improve-2026-12-11";
 
 const pairs = [...mergedSlugToFinal.entries()].sort((a, b) => b[0].length - a[0].length);
 
@@ -188,7 +189,7 @@ export function publishArticles(raw: Article[]): Article[] {
     const addition = rewrite ? (rewriteAdditions[article.slug] ?? []) : [];
     const boundary = rewrite ? fence(article.slug) : null;
     const merged = mergeAdditions[article.slug];
-    const improved = improvements[article.slug];
+    const improved = improvements20261211[article.slug] ?? improvements[article.slug];
     const nextSections = [...sections, ...absorbedSections, ...addition, ...(merged?.sections ?? []), ...(improved?.sections ?? [])];
     if (boundary) nextSections.push(boundary);
 
