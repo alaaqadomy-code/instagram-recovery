@@ -174,6 +174,13 @@ export default function AboutPage() {
       url: `https://wa.me/${site.whatsapp}`,
       availableLanguage: ["ar"],
     },
+    {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: `+${site.phone}`,
+      url: `https://wa.me/${site.phone}`,
+      availableLanguage: ["ar"],
+    },
   ];
   if (site.email) {
     contactPoints.push({

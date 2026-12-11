@@ -37,6 +37,13 @@ export default function ContactPage() {
             {site.whatsappDisplay}
           </a>
         </p>
+        <p className="mt-2 text-sm text-slate-600">
+          اتصال أو واتساب:{" "}
+          <a className="font-semibold text-[#1d4ed8]" href={`tel:+${site.phone}`} dir="ltr">
+            {site.phoneDisplay}
+          </a>{" "}
+          · <a className="font-semibold text-[#1d4ed8]" href={`https://wa.me/${site.phone}`}>واتساب</a>
+        </p>
       </div>
 
       <h2 className="mt-10 text-2xl font-extrabold">ماذا نحتاج في أول رسالة؟</h2>

@@ -66,6 +66,12 @@ export function Footer() {
               {site.whatsappDisplay}
             </a>
           </p>
+          <p className="mt-2 text-sm">
+            <a className="hover:text-white" href={`tel:+${site.phone}`} dir="ltr">
+              {site.phoneDisplay}
+            </a>{" "}
+            · <a className="hover:text-white" href={`https://wa.me/${site.phone}`}>واتساب</a>
+          </p>
         </div>
       </div>
       <div className="border-t border-white/10 px-4 py-4 pb-24 text-center text-xs text-slate-400 sm:pb-4">

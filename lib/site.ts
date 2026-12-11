@@ -20,6 +20,8 @@ export const site = {
   locale: "ar_SA",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "962795827790",
   whatsappDisplay: "+962 79 582 7790",
+  phone: "962795816840",
+  phoneDisplay: "+962 79 581 6840",
   email: process.env.NEXT_PUBLIC_EMAIL?.trim() || "",
   keywords: [
     "تشخيص حساب إنستغرام",

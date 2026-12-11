@@ -13,16 +13,14 @@ export function JsonLd() {
         logo: absoluteUrl("/icon.svg"),
         description: site.description,
         ...(site.email ? { email: site.email } : {}),
-        telephone: `+${site.whatsapp}`,
+        telephone: [`+${site.whatsapp}`, `+${site.phone}`],
         areaServed: ["SA", "AE", "KW", "QA", "BH", "OM", "JO", "IQ"],
         inLanguage: "ar",
         sameAs: [whatsappUrl],
-        contactPoint: {
-          "@type": "ContactPoint",
-          contactType: "customer support",
-          telephone: `+${site.whatsapp}`,
-          availableLanguage: ["ar"],
-        },
+        contactPoint: [
+          { "@type": "ContactPoint", contactType: "customer support", telephone: `+${site.whatsapp}`, availableLanguage: ["ar"] },
+          { "@type": "ContactPoint", contactType: "customer service", telephone: `+${site.phone}`, availableLanguage: ["ar"] },
+        ],
       },
       {
         "@type": "WebSite",
