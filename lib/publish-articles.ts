@@ -6,6 +6,13 @@ import { rewriteAdditions } from "./articles/rewrite-additions";
 import { rewriteSlugs } from "./rewrite-slugs";
 import { improvements } from "./articles/improve-2026-11-23";
 import { improvements20261211 } from "./articles/improve-2026-12-11";
+import { improvements20261216, type Improvement } from "./articles/improve-2026-12-16";
+
+const improvementFiles: Record<string, Improvement | { updated: string; sections: ArticleSection[]; faqs: Article["faqs"] }>[] = [
+  improvements,
+  improvements20261211,
+  improvements20261216,
+];
 
 const pairs = [...mergedSlugToFinal.entries()].sort((a, b) => b[0].length - a[0].length);
 
@@ -189,8 +196,13 @@ export function publishArticles(raw: Article[]): Article[] {
     const addition = rewrite ? (rewriteAdditions[article.slug] ?? []) : [];
     const boundary = rewrite ? fence(article.slug) : null;
     const merged = mergeAdditions[article.slug];
-    const improved = improvements20261211[article.slug] ?? improvements[article.slug];
-    const nextSections = [...sections, ...absorbedSections, ...addition, ...(merged?.sections ?? []), ...(improved?.sections ?? [])];
+    const improvedAll = improvementFiles.flatMap((file) => (file[article.slug] ? [file[article.slug] as Improvement] : []));
+    const improvedSections = improvedAll.flatMap((entry) => entry.sections ?? []);
+    const improvedFaqs = improvedAll.flatMap((entry) => entry.faqs ?? []);
+    const improvedUpdated = improvedAll.map((entry) => entry.updated).sort().at(-1);
+    const improvedSeoTitle = improvedAll.map((entry) => entry.seoTitle).filter(Boolean).at(-1);
+    const improvedDescription = improvedAll.map((entry) => entry.description).filter(Boolean).at(-1);
+    const nextSections = [...sections, ...absorbedSections, ...addition, ...(merged?.sections ?? []), ...improvedSections];
     if (boundary) nextSections.push(boundary);
 
     const keywords =
@@ -211,8 +223,10 @@ export function publishArticles(raw: Article[]): Article[] {
       ...article,
       keywords,
       sections: sectionsWithPublicLinks,
-      faqs: [...article.faqs, ...(merged?.faqs ?? []), ...(improved?.faqs ?? [])],
-      updated: [baseUpdated, merged?.updated, improved?.updated].filter((d): d is string => Boolean(d)).sort().at(-1)!,
+      ...(improvedSeoTitle ? { seoTitle: improvedSeoTitle } : {}),
+      ...(improvedDescription ? { description: improvedDescription } : {}),
+      faqs: [...article.faqs, ...(merged?.faqs ?? []), ...improvedFaqs],
+      updated: [baseUpdated, merged?.updated, improvedUpdated].filter((d): d is string => Boolean(d)).sort().at(-1)!,
       readMinutes: Math.max(1, Math.min(16, Math.round(count / 160) || 1)),
     };
   });
